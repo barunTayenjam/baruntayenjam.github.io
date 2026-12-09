@@ -290,6 +290,8 @@
   const tbtn = $('#themeBtn');
   function applyTheme(t) {
     document.documentElement.setAttribute('data-theme', t);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'light' ? '#f2f6f5' : '#050a0c');
     if (tbtn) tbtn.textContent = t === 'light' ? '\u263e' : '\u2600';
     try { localStorage.setItem('bt-theme', t); } catch (e) {}
   }
@@ -302,10 +304,15 @@
   $$('.nav-menu .m-links a').forEach(a => a.addEventListener('click', () => {
     const d = a.closest('details'); if (d) d.removeAttribute('open');
   }));
+  $$('.commit-filter .cf-opt').forEach(b => b.addEventListener('click', () => {
+    const d = b.closest('details'); if (d) d.removeAttribute('open');
+  }));
   addEventListener('keydown', e => {
-    if (e.key === 'Escape') $$('.nav-menu[open]').forEach(d => d.removeAttribute('open'));
+    if (e.key === 'Escape') {
+      $$('.nav-menu[open], .commit-filter[open]').forEach(d => d.removeAttribute('open'));
+    }
   });
   addEventListener('click', e => {
-    $$('.nav-menu[open]').forEach(d => { if (!d.contains(e.target)) d.removeAttribute('open'); });
+    $$('.nav-menu[open], .commit-filter[open]').forEach(d => { if (!d.contains(e.target)) d.removeAttribute('open'); });
   });
 })();

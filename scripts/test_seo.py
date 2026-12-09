@@ -98,5 +98,19 @@ class TestLlmsDiscovery(unittest.TestCase):
                       "index.html missing llms.txt link")
 
 
+class TestFreshDates(unittest.TestCase):
+    def test_no_stale_datemodified_in_index(self):
+        """No hardcoded 2026-09-17 dateModified remains in index.html."""
+        with open(ROOT + "/index.html", encoding="utf-8") as fh:
+            index = fh.read()
+        self.assertNotIn('"dateModified":"2026-09-17"', index)
+
+    def test_sitemap_lastmod_valid_iso(self):
+        """Every sitemap lastmod is a valid ISO date YYYY-MM-DD."""
+        tree = ET.parse(ROOT + "/sitemap.xml")
+        for lastmod in tree.iter(SITEMAP_NS + "lastmod"):
+            self.assertRegex(lastmod.text, r"\d{4}-\d{2}-\d{2}")
+
+
 if __name__ == "__main__":
     unittest.main()

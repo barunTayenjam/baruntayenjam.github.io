@@ -16,6 +16,22 @@ for y in range(H):
 d.rectangle([60, 90, 1140, 540], outline=(45, 212, 191), width=4)
 
 def font(sz, bold=True):
+    if bold:
+        for p in [
+            "assets/fonts/ttf/Syne-ExtraBold.ttf",
+        ]:
+            try:
+                return ImageFont.truetype(p, sz)
+            except OSError:
+                continue
+    else:
+        for p in [
+            "assets/fonts/ttf/SpaceGrotesk-Regular.ttf",
+        ]:
+            try:
+                return ImageFont.truetype(p, sz)
+            except OSError:
+                continue
     for p in [
         "/usr/share/fonts/TTF/DejaVuSans%s.ttf" % ("-Bold" if bold else ""),
         "/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf" % ("-Bold" if bold else ""),

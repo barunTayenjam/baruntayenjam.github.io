@@ -42,7 +42,7 @@ cd baruntayenjam.github.io && python3 -m http.server 8000
 ## CI (on push to main)
 - app.js/style.css changed → esbuild regenerates .min files
 - content.json changed → og-image.png regenerated
-- blog .md changed → PDF rebuilt
+- resume .md changed → PDF rebuilt (Barun-Tayenjam-Tech-Lead-Resume.md)
 
 ## Deploy
 Push to main (GitHub Pages). Uncomment Plausible snippet in index.html when deploying.

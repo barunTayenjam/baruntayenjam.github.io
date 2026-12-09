@@ -1,0 +1,29 @@
+name: Refresh Commit Data
+on:
+  schedule:
+    - cron: "0 3 * * 1"   # weekly, Monday 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0        # needed for accurate git log dates
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Fetch commits
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/fetch-commits.py
+      - name: Refresh dates
+        run: python scripts/refresh-dates.py
+      - uses: stefanzweifel/git-auto-commit-action@v7
+        with:
+          commit_message: "chore: refresh commits.json + sitemap/JSON-LD dates"
+          file_pattern: "commits.json sitemap.xml index.html"

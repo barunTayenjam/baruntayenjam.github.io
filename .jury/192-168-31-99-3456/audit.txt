@@ -1,0 +1,6 @@
+WARN  /                             title is 83 chars (keep <= 70)
+WARN  /                             18 em/en dash(es) in visible text (read as AI tell; rewrite)
+
+1 pages crawled from http://192.168.31.99:3456
+heaviest page /: ~145 KB | html 6 | JS 4 (gz) | CSS 6 (gz) | fonts 128 | images 0
+0 FAIL, 2 WARN
