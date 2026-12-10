@@ -98,6 +98,49 @@ class TestLlmsDiscovery(unittest.TestCase):
                       "index.html missing llms.txt link")
 
 
+class TestModernWebPatterns(unittest.TestCase):
+    """Guards for modern-web-guidance legacy-scan findings (fixed 2026-12-10)."""
+
+    def test_color_scheme_meta_on_all_theme_pages(self):
+        """Pages with a data-theme toggle carry <meta name="color-scheme">."""
+        pages = ["index.html", "404.html",
+                 "blog/building-commit-galaxy.html",
+                 "blog/one-command-git-automation.html",
+                 "blog/automating-devops-toil.html"]
+        for page in pages:
+            with open(ROOT + "/" + page, encoding="utf-8") as fh:
+                html = fh.read()
+            if "data-theme" in html:  # only pages with a theme mechanism
+                self.assertIn('name="color-scheme"', html,
+                              page + " toggles data-theme but lacks "
+                              "<meta name=\"color-scheme\">")
+
+    def test_theme_toggle_updates_color_scheme_meta(self):
+        """app.js applyTheme keeps <meta name=color-scheme> in sync."""
+        with open(ROOT + "/app.js", encoding="utf-8") as fh:
+            js = fh.read()
+        if "applyTheme" in js:
+            self.assertIn('meta[name="color-scheme"]', js,
+                          "applyTheme does not sync color-scheme meta")
+
+    def test_app_js_uses_replaceChildren(self):
+        """Container clearing uses replaceChildren(), not innerHTML='')."""
+        with open(ROOT + "/app.js", encoding="utf-8") as fh:
+            js = fh.read()
+        self.assertNotIn(".innerHTML = ''", js,
+                          "innerHTML='' clearing remains; use replaceChildren()")
+        self.assertIn("replaceChildren(", js,
+                       "app.js should use replaceChildren() for clearing")
+
+    def test_app_js_uses_toSorted(self):
+        """Non-mutating sort uses toSorted(), not slice().sort()."""
+        with open(ROOT + "/app.js", encoding="utf-8") as fh:
+            js = fh.read()
+        self.assertNotIn(".slice().sort(", js,
+                          "slice().sort() remains; use toSorted()")
+        self.assertIn(".toSorted(", js, "app.js should use toSorted()")
+
+
 class TestFreshDates(unittest.TestCase):
     def test_no_stale_datemodified_in_index(self):
         """No hardcoded 2026-09-17 dateModified remains in index.html."""

@@ -101,7 +101,7 @@
   if (!reduce && $('.manifesto-q')) {
     const q = $('.manifesto-q');
     const text = q.textContent.trim();
-    q.innerHTML = '';
+    q.replaceChildren();
     const tokens = text.split(/\s+/).filter(Boolean);
     tokens.forEach((t, i) => {
       if (i > 0) q.appendChild(document.createTextNode(' '));
@@ -181,7 +181,7 @@
       'home-security':          { title: 'home-security',          url: 'https://github.com/baruntayenjam/home-security' }
     };
 
-    const sorted = commits.slice().sort((a, b) => a.date < b.date ? 1 : -1);
+    const sorted = commits.toSorted((a, b) => a.date < b.date ? 1 : -1);
     const filtersEl = $('#cfOpts');
     const counts = {};
     sorted.forEach(c => counts[c.repo] = (counts[c.repo] || 0) + 1);
@@ -189,7 +189,7 @@
 
     const renderOpts = () => {
       const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-      filtersEl.innerHTML = '';
+      filtersEl.replaceChildren();
       const mk = (label, key, n) => {
         const b = document.createElement('button');
         b.className = 'cf-opt';
@@ -209,7 +209,7 @@
 
     const render = () => {
       const list = activeFilter === 'all' ? sorted : sorted.filter(c => c.repo === activeFilter);
-      wall.innerHTML = '';
+      wall.replaceChildren();
       const frag = document.createDocumentFragment();
       const esc = s => { const d = document.createElement('div'); d.textContent = String(s ?? ''); return d.innerHTML; };
       list.forEach(c => {
@@ -290,6 +290,8 @@
   const tbtn = $('#themeBtn');
   function applyTheme(t) {
     document.documentElement.setAttribute('data-theme', t);
+    const csm = document.querySelector('meta[name="color-scheme"]');
+    if (csm) csm.setAttribute('content', t);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', t === 'light' ? '#f2f6f5' : '#050a0c');
     if (tbtn) tbtn.textContent = t === 'light' ? '\u263e' : '\u2600';

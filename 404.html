@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
 <title>404 · Page lost in space | Barun Tayenjam</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png">
-<script>(function(){try{var t=localStorage.getItem('bt-theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem('bt-theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);var cs=document.querySelector('meta[name="color-scheme"]');if(cs)cs.content=t;}catch(e){}})();</script>
 <style>
 :root{--bg:#050a0c;--ink:#e9f4f2;--muted:#8fa8a4;--acc:#2dd4bf;--acc-on:#042220;--disp:'Syne',sans-serif;--mono:'JetBrains Mono',monospace}
 *{margin:0;padding:0;box-sizing:border-box}
