@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>One-command git automation with AI — Tech Lead Notes</title>
+<title>One-command git automation with AI · Barun Tayenjam</title>
 <meta name="description" content="My gitops tool: one `git ai` command for AI commit messages via Groq or local Ollama, and how the team actually adopted it.">
 <meta name="theme-color" content="#050a0c">
 <link rel="canonical" href="https://baruntayenjam.github.io/blog/one-command-git-automation.html">
@@ -50,6 +50,7 @@ hr{border:0;border-top:1px solid var(--line);margin:2.6rem 0}
 </style>
 </head>
 <body>
+<main>
 <div class="wrap">
 <a class="back" href="../">← Tech Lead Notes</a>
 <h1>One-command git automation with AI</h1>
@@ -63,7 +64,7 @@ hr{border:0;border-top:1px solid var(--line);margin:2.6rem 0}
 <ul>
 <li><code>git diff --cached</code> piped to prompt template</li>
 <li>Backend 1: Groq + Llama, fast, good for team default</li>
-<li>Backend 2: Ollama (<code>llama3.1</code>), local, zero data leaves machine — client work stays compliant</li>
+<li>Backend 2: Ollama (<code>llama3.1</code>), local, zero data leaves machine; client work stays compliant</li>
 <li>Output forced to conventional format: <code>type(scope): message</code></li>
 <li>Config in <code>~/.gitai.yaml</code>: model, backend, max diff chars</li>
 </ul>
@@ -81,5 +82,6 @@ hr{border:0;border-top:1px solid var(--line);margin:2.6rem 0}
 <p>AI works best on boring deterministic toil with clear output contract. Commit messages fit perfectly: input bounded (<code>git diff</code>), output format fixed, human review cheap.</p>
 <p>Don't start with agents rewriting code. Start with <code>git ai</code>. Smallest loop, fastest trust.</p>
 </div>
+</main>
 </body>
 </html>

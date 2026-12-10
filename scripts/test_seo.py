@@ -62,7 +62,7 @@ class TestBlogPostingSchema(unittest.TestCase):
                 self.assertIn(field, data,
                               f + " missing " + field)
             # headline must match the visible <title> prefix
-            title = re.search(r"<title>([^<—]+)", html).group(1).strip()
+            title = re.search(r"<title>([^<—·]+)", html).group(1).strip()
             self.assertEqual(data["headline"], title,
                              f + " headline != title prefix")
 
